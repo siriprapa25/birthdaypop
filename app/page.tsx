@@ -21,7 +21,7 @@ const CARD_LINES = [
 ];
 
 const HEART_TEXT = "Happy Birthday P'mon ♥ ";
-const FLOATER_COUNT = 7;
+const FLOATER_COUNT = 4;
 
 type FloatingBalloon = {
   id: number;
