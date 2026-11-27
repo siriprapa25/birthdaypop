@@ -451,11 +451,11 @@ export default function BirthdayPage() {
       {/* ป๊อปอัปแตะลูกโป่ง (หลังดับเทียนครบ) */}
       <AnimatePresence>
         {showCandlePopup && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 grid place-items-center bg-[#48384d]/45 p-5 backdrop-blur-sm">
-            <motion.div initial={{ opacity: 0, y: 24, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.9 }} className="glass w-full max-w-lg rounded-[2rem] p-8 text-center shadow-2xl sm:p-10">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center overflow-x-hidden bg-[#48384d]/45 p-5 backdrop-blur-sm">
+            <motion.div initial={{ opacity: 0, y: 24, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.9 }} className="glass w-full min-w-0 max-w-lg rounded-[2rem] p-5 text-center shadow-2xl sm:p-10">
               <div className="text-xs font-black uppercase tracking-[.2em] text-[#d281a2]"><Sparkles className="mr-1 inline h-3.5 w-3.5" /> pop the balloons</div>
               <h3 className="mt-2 font-display text-2xl font-black text-[#573f56] sm:text-3xl">แตะลูกโป่งให้แตกทุกลูกนะ ♡</h3>
-              <div className="mt-4 flex min-h-48 items-end justify-center gap-3 sm:gap-6">{balloons.map((balloon, index) => balloon.popped ? <motion.div key={balloon.id} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="grid h-16 w-16 place-items-center text-3xl text-[#ef91ae]">♥</motion.div> : <motion.button key={balloon.id} initial={{ y: 20, opacity: 0 }} animate={{ y: [0, -10, 0], opacity: 1 }} transition={{ delay: index * 0.08, y: { duration: 3 + index * 0.3, repeat: Infinity } }} onClick={() => popBalloon(balloon.id)} aria-label="กดลูกโป่งให้แตก" className="relative h-24 w-16 touch-manipulation"><span className="absolute inset-x-0 top-0 h-20 rounded-[55%_55%_48%_48%]" style={{ backgroundColor: balloon.color, boxShadow: `inset -8px -8px 0 ${balloon.color}99` }}><Heart className="absolute left-1/2 top-6 h-7 w-7 -translate-x-1/2 fill-white/75 text-white/75" /></span><span className="absolute bottom-0 left-1/2 h-8 w-px -translate-x-1/2 bg-[#9f849c]" /><span className="absolute left-1/2 top-[67px] h-2 w-2 -translate-x-1/2 rotate-45" style={{ backgroundColor: balloon.color }} /></motion.button>)}</div>
+              <div className="mt-4 flex min-h-48 flex-wrap items-end justify-center gap-x-3 gap-y-2 sm:gap-x-6">{balloons.map((balloon, index) => balloon.popped ? <motion.div key={balloon.id} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="grid h-16 w-16 place-items-center text-3xl text-[#ef91ae]">♥</motion.div> : <motion.button key={balloon.id} initial={{ y: 20, opacity: 0 }} animate={{ y: [0, -10, 0], opacity: 1 }} transition={{ delay: index * 0.08, y: { duration: 3 + index * 0.3, repeat: Infinity } }} onClick={() => popBalloon(balloon.id)} aria-label="กดลูกโป่งให้แตก" className="relative h-24 w-16 touch-manipulation"><span className="absolute inset-x-0 top-0 h-20 rounded-[55%_55%_48%_48%]" style={{ backgroundColor: balloon.color, boxShadow: `inset -8px -8px 0 ${balloon.color}99` }}><Heart className="absolute left-1/2 top-6 h-7 w-7 -translate-x-1/2 fill-white/75 text-white/75" /></span><span className="absolute bottom-0 left-1/2 h-8 w-px -translate-x-1/2 bg-[#9f849c]" /><span className="absolute left-1/2 top-[67px] h-2 w-2 -translate-x-1/2 rotate-45" style={{ backgroundColor: balloon.color }} /></motion.button>)}</div>
             </motion.div>
           </motion.div>
         )}
@@ -558,14 +558,14 @@ export default function BirthdayPage() {
       {/* ของขวัญ: รูปเลื่อนเหมือนม้วนฟิล์ม วนซ้ายไม่หยุด */}
       <AnimatePresence>
         {giftOpen && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 grid place-items-center bg-[#48384d]/55 p-5 backdrop-blur-sm" onClick={() => setGiftOpen(false)}>
-            <motion.div initial={{ opacity: 0, y: 24, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.92 }} onClick={(event) => event.stopPropagation()} className="relative w-full max-w-3xl rounded-[2rem] bg-[#fffaf3] p-4 shadow-2xl sm:p-6">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 grid grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden bg-[#48384d]/55 p-5 backdrop-blur-sm" onClick={() => setGiftOpen(false)}>
+            <motion.div initial={{ opacity: 0, y: 24, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.92 }} onClick={(event) => event.stopPropagation()} className="relative w-full min-w-0 max-w-3xl overflow-hidden rounded-[2rem] bg-[#fffaf3] p-4 shadow-2xl sm:p-6">
               <button onClick={() => setGiftOpen(false)} aria-label="ปิดของขวัญ" className="absolute right-4 top-4 z-20 rounded-full bg-white/85 p-2 text-[#a88ca1] shadow-sm transition active:bg-white"><X className="h-5 w-5" /></button>
               <div className="mb-4 pr-10 text-left">
                 <div className="text-xs font-black uppercase tracking-[.2em] text-[#d281a2]">your gift</div>
                 <h3 className="font-display text-2xl font-black text-[#573f56]">ความน่ารักของพี่ ♡ 𖾕𖾝꙼ᩚ𛲕𖾟𑄝੭</h3>
               </div>
-              <div className="relative -mx-4 overflow-hidden bg-[#2f2530] py-7 sm:-mx-6">
+              <div className="relative -mx-4 w-[calc(100%+2rem)] max-w-none overflow-hidden bg-[#2f2530] py-7 sm:-mx-6 sm:w-[calc(100%+3rem)]">
                 {/* รูหนามเตยด้านบน/ล่างของฟิล์ม */}
                 <div className="pointer-events-none absolute inset-x-0 top-2 h-3" style={{ backgroundImage: "repeating-linear-gradient(90deg, #fffaf3 0 12px, transparent 12px 26px)", borderRadius: 3, opacity: 0.9 }} />
                 <div className="pointer-events-none absolute inset-x-0 bottom-2 h-3" style={{ backgroundImage: "repeating-linear-gradient(90deg, #fffaf3 0 12px, transparent 12px 26px)", borderRadius: 3, opacity: 0.9 }} />
