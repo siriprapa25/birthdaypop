@@ -7,7 +7,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Heart, RotateCcw, Sparkles, X } from "lucide-react";
 
 const confettiColors = ["#ff91b6", "#b9a4ff", "#83dcc1", "#ffd280", "#ffffff"];
-const balloonColors = ["#ff9fbd", "#a99bff", "#78dabe", "#ffd27e", "#f7a8df", "#9fd7ff"];
+const balloonColors = ["#ff9fbd", "#a99bff", "#78dabe", "#ffd27e"];
+
 
 // ใส่รูป 10 รูปไว้ในโฟลเดอร์ public ตั้งชื่อ gift-1.png ... gift-10.png
 const GIFT_PHOTOS = Array.from({ length: 10 }, (_, i) => `/gift-${i + 1}.png`);
