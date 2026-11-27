@@ -14,7 +14,7 @@ const GIFT_PHOTOS = Array.from({ length: 10 }, (_, i) => `/gift-${i + 1}.png`);
 
 
 const CARD_LINES = [
-  "ขอให้เธอมีความสุขมาก ๆ ในทุกวัน",
+  "ขอให้พี่มีความสุขมาก ๆ ในทุกวัน",
   "ได้พบเจอผู้คนและเรื่องราวที่อ่อนโยน",
   "ขอให้ความฝันทุกอย่างค่อย ๆ ผลิบาน",
   "และอย่าลืมว่าเธอเก่งมากแล้วจริง ๆ",
@@ -288,7 +288,7 @@ export default function BirthdayPage() {
   const poppedCount = balloons.filter((balloon) => balloon.popped).length;
 
   return (
-    <main className="noise min-h-screen overflow-hidden bg-[#fffaf3]">
+    <main className="noise min-h-screen touch-manipulation select-none overflow-hidden bg-[#fffaf3]" style={{ touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}>
       <div className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
         <div className="drift absolute -left-24 top-24 h-72 w-72 rounded-full bg-[#ffc9d9]/60 blur-3xl" />
         <div className="drift absolute right-[-80px] top-[-50px] h-80 w-80 rounded-full bg-[#d8ceff]/65 blur-3xl" style={{ animationDelay: "-2s" }} />
@@ -296,41 +296,39 @@ export default function BirthdayPage() {
       </div>
 
       {/* ลูกโป่งลอยทั้งหน้าเว็บ (ลอยตลอด) */}
-          <div className="pointer-events-none fixed inset-0 z-30 overflow-hidden">
-            {floaters.map((balloon) => (
-              <motion.button
-                key={balloon.id}
-                type="button"
-                aria-label="แตะลูกโป่งให้แตก"
-                onClick={(event) => popFloater(balloon.id, event)}
-                className="pointer-events-auto absolute top-0 cursor-pointer"
-                style={{ left: `${balloon.left}%`, width: balloon.size, height: balloon.size * 1.65 }}
-                initial={{ y: "110vh" }}
-                animate={{ y: "-45vh", x: [0, balloon.sway, -balloon.sway, 0], rotate: [-5, 5, -5] }}
-                transition={{
-                  y: { duration: balloon.duration, delay: balloon.delay, repeat: Infinity, ease: "linear" },
-                  x: { duration: 5 + balloon.sway / 15, repeat: Infinity, ease: "easeInOut" },
-                  rotate: { duration: 3.5, repeat: Infinity, ease: "easeInOut" },
-                }}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.8 }}
-              >
-                <span
-                  className="absolute inset-x-0 top-0 h-[68%] rounded-[50%_50%_46%_46%/55%_55%_45%_45%]"
-                  style={{
-                    background: `radial-gradient(circle at 30% 26%, rgba(255,255,255,.7), transparent 24%), ${balloon.color}`,
-                    boxShadow: "inset -10px -12px 0 rgba(0,0,0,.07), 0 10px 25px rgba(120,80,110,.15)",
-                  }}
-                >
-                  <Heart className="absolute left-1/2 top-1/2 h-1/3 w-1/3 -translate-x-1/2 -translate-y-1/2 fill-white/60 text-white/60" />
-                </span>
-                <span className="absolute left-1/2 top-[66%] h-2.5 w-2.5 -translate-x-1/2 rotate-45" style={{ backgroundColor: balloon.color }} />
-                <svg className="absolute left-1/2 top-[69%] h-[31%] w-4 -translate-x-1/2" viewBox="0 0 10 50" preserveAspectRatio="none">
-                  <path d="M5 0 C 0 10, 10 20, 5 30 S 0 45, 5 50" stroke="#9f849c" strokeWidth="1" fill="none" />
-                </svg>
-              </motion.button>
-            ))}
-          </div>
+      <div className="pointer-events-none fixed inset-0 z-30 overflow-hidden">
+        {floaters.map((balloon) => (
+          <motion.button
+            key={balloon.id}
+            type="button"
+            aria-label="แตะลูกโป่งให้แตก"
+            onClick={(event) => popFloater(balloon.id, event)}
+            className="pointer-events-auto absolute top-0 cursor-pointer touch-manipulation"
+            style={{ left: `${balloon.left}%`, width: balloon.size, height: balloon.size * 1.65 }}
+            initial={{ y: "110vh" }}
+            animate={{ y: "-45vh", x: [0, balloon.sway, -balloon.sway, 0], rotate: [-5, 5, -5] }}
+            transition={{
+              y: { duration: balloon.duration, delay: balloon.delay, repeat: Infinity, ease: "linear" },
+              x: { duration: 5 + balloon.sway / 15, repeat: Infinity, ease: "easeInOut" },
+              rotate: { duration: 3.5, repeat: Infinity, ease: "easeInOut" },
+            }}
+          >
+            <span
+              className="absolute inset-x-0 top-0 h-[68%] rounded-[50%_50%_46%_46%/55%_55%_45%_45%]"
+              style={{
+                background: `radial-gradient(circle at 30% 26%, rgba(255,255,255,.7), transparent 24%), ${balloon.color}`,
+                boxShadow: "inset -10px -12px 0 rgba(0,0,0,.07), 0 10px 25px rgba(120,80,110,.15)",
+              }}
+            >
+              <Heart className="absolute left-1/2 top-1/2 h-1/3 w-1/3 -translate-x-1/2 -translate-y-1/2 fill-white/60 text-white/60" />
+            </span>
+            <span className="absolute left-1/2 top-[66%] h-2.5 w-2.5 -translate-x-1/2 rotate-45" style={{ backgroundColor: balloon.color }} />
+            <svg className="absolute left-1/2 top-[69%] h-[31%] w-4 -translate-x-1/2" viewBox="0 0 10 50" preserveAspectRatio="none">
+              <path d="M5 0 C 0 10, 10 20, 5 30 S 0 45, 5 50" stroke="#9f849c" strokeWidth="1" fill="none" />
+            </svg>
+          </motion.button>
+        ))}
+      </div>
 
       {/* คำว่า LOVE ♥ ตอนแตะลูกโป่งลอย */}
       <div className="pointer-events-none fixed inset-0 z-30">
@@ -354,12 +352,8 @@ export default function BirthdayPage() {
       <nav className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
         <a href="#top" className="flex items-center gap-2 text-sm font-black tracking-[.16em] text-[#6d526d]">
           <span className="grid h-9 w-9 place-items-center rounded-2xl bg-[#ffbad0] text-lg shadow-sm">♡</span>
-          HAPPY BIRTHDAY P'TOMON
+          HAPPY BIRTHDAY
         </a>
-        <div className="flex items-center gap-6 text-xs font-bold text-[#896f89]">
-          <a href="#cake" className="transition hover:text-[#d26892]">เค้กวันเกิด</a>
-          <a href="#gift" className="transition hover:text-[#d26892]">ของขวัญ</a>
-        </div>
       </nav>
 
       <section id="top" className="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-8 sm:px-8 sm:pt-14">
@@ -368,8 +362,8 @@ export default function BirthdayPage() {
             <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/65 px-4 py-2 text-xs font-bold text-[#9b6682] shadow-sm backdrop-blur">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#ff8daf]" /> a tiny celebration made for you
             </motion.div>
-            <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} className="max-w-2xl font-display text-5xl font-black leading-[.98] tracking-[-.06em] text-[#513e51] sm:text-7xl">
-              วันนี้โลกทั้งใบ<br /><span className="text-[#e9759e]">ยิ้มให้เธอ</span> นะ
+            <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} className="max-w-2xl font-display text-5xl font-black leading-[1.3] tracking-[-.04em] text-[#513e51] sm:text-7xl sm:leading-[1.25]">
+              Happy<br /><span className="text-[#e9759e]">Birthday</span> naka
             </motion.h1>
             <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16 }} className="mt-6 max-w-lg text-base leading-8 text-[#806d80] sm:text-lg">
               สุขสันต์วันเกิดคนพิเศษ ขอให้ปีนี้เต็มไปด้วยเรื่องน่ารัก ความสบายใจ และความฝันที่ค่อย ๆ กลายเป็นจริง ♡
@@ -400,9 +394,12 @@ export default function BirthdayPage() {
       <section id="cake" className="relative z-10 scroll-mt-8 px-5 py-16 sm:px-8">
         <div className="mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-[#63516d] px-6 py-10 text-white shadow-dreamy sm:px-12 sm:py-14">
           <div className="grid items-center gap-10 lg:grid-cols-[.9fr_1.1fr]">
-            <div><div className="mb-3 text-xs font-black uppercase tracking-[.2em] text-[#f8b5cb]">make a wish</div><h2 className="font-display text-4xl font-black leading-tight tracking-[-.05em] sm:text-5xl">ดับเทียน<br /><span className="text-[#ffd68b]">แล้วขอพร</span> กัน</h2><p className="mt-5 max-w-md text-sm leading-7 text-[#e5dce8]">แตะเทียนทีละแท่งให้ดับครบทั้ง 5 เล่ม แล้วลูกโป่งหัวใจจะเด้งขึ้นมา</p><div className="mt-7 flex flex-wrap gap-3"><button onClick={resetCelebration} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-3 text-sm font-black text-[#eee5ef] transition hover:bg-white/10"><RotateCcw className="h-4 w-4" /> เล่นอีกครั้ง</button></div><p className="mt-3 text-xs font-bold text-[#d8cada]">แตะเทียนให้ครบทั้ง 5 เล่ม</p></div>
-            <div className="relative flex min-h-[300px] items-end justify-center rounded-[2rem] bg-white/[.08] p-8"><div className="absolute left-8 top-8 text-2xl opacity-80">♥</div><div className="absolute right-10 top-12 text-lg opacity-70">♡</div><div className="absolute bottom-12 left-10 text-sm opacity-50">♥</div>
-              <div className="relative w-64"><div className="mb-[-1px] flex items-end justify-center gap-5">{candles.map((lit, index) => <button key={index} aria-label={`แตะเทียนเล่มที่ ${index + 1}`} onClick={() => clickCandle(index)} className="group relative h-24 w-8 cursor-pointer transition hover:-translate-y-1 active:scale-95">{lit && <span className="flicker candle-glow absolute -top-5 left-1/2 h-7 w-4 -translate-x-1/2 rounded-full bg-gradient-to-t from-[#ff8b35] via-[#ffd77d] to-white" />}<span className={`absolute bottom-0 left-1/2 h-20 w-6 -translate-x-1/2 rounded-t-lg ${lit ? "bg-[#ffb8cc]" : "bg-[#aa91a8]/60"}`} /><span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] font-black text-white/80">{index + 1}</span></button>)}</div><div aria-label="เค้กวันเกิด" className="relative h-24 w-full rounded-[1.2rem] bg-gradient-to-b from-[#ffb8d0] to-[#e57da5] shadow-[0_14px_0_#b45b82] transition hover:scale-[1.03] active:scale-[.98]"><div className="absolute inset-x-5 top-6 h-3 rounded-full bg-[#fff4ee]/70" /><div className="absolute inset-x-8 top-12 h-2 rounded-full bg-[#c9678c]/45" /><div className="absolute -bottom-3 left-1/2 h-7 w-72 -translate-x-1/2 rounded-full bg-[#ffdc9a] shadow-[0_9px_0_#d5a46c]" /></div></div>
+            <div><div className="mb-3 text-xs font-black uppercase tracking-[.2em] text-[#f8b5cb]">make a wish</div><h2 className="font-display text-4xl font-black leading-[1.3] tracking-[-.03em] sm:text-5xl">พี่ลอง<br /><span className="text-[#ffd68b]">ดับเทียน</span> ดูค่า</h2><p className="mt-5 max-w-md text-sm leading-7 text-[#e5dce8]">แตะเทียนให้ดับครบทั้ง 5 เล่มน๊าาา 𐔌՞ ܸ.ˬ.ܸ՞𐦯</p><div className="mt-7 flex flex-wrap gap-3"><button onClick={resetCelebration} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-3 text-sm font-black text-[#eee5ef] transition active:bg-white/10"><RotateCcw className="h-4 w-4" /> เล่นอีกครั้ง</button></div><p className="mt-3 text-xs font-bold text-[#d8cada]">(づ˶•༝•˶)づ♡</p></div>
+            <div className="relative flex min-h-[300px] items-end justify-center rounded-[2rem] bg-white/[.08] p-8">
+              <div className="relative mx-auto w-64">
+                <div className="mb-[-1px] flex w-full items-end justify-center gap-5">{candles.map((lit, index) => <button key={index} aria-label={`แตะเทียนเล่มที่ ${index + 1}`} onClick={() => clickCandle(index)} className="relative h-24 w-8 shrink-0 cursor-pointer touch-manipulation transition active:scale-95">{lit && <span className="flicker candle-glow absolute -top-5 left-1/2 h-7 w-4 -translate-x-1/2 rounded-full bg-gradient-to-t from-[#ff8b35] via-[#ffd77d] to-white" />}<span className={`absolute bottom-0 left-1/2 h-20 w-6 -translate-x-1/2 rounded-t-lg ${lit ? "bg-[#b9e8c9]" : "bg-[#8fb5a0]/60"}`} /></button>)}</div>
+                <div aria-label="เค้กวันเกิด" className="relative h-24 w-full rounded-[1.2rem] bg-gradient-to-b from-[#ffb8d0] to-[#e57da5] shadow-[0_14px_0_#b45b82]"><div className="absolute inset-x-5 top-6 h-3 rounded-full bg-[#fff4ee]/70" /><div className="absolute inset-x-8 top-12 h-2 rounded-full bg-[#c9678c]/45" /><div className="absolute -bottom-3 left-1/2 h-7 w-72 -translate-x-1/2 rounded-full bg-[#ffdc9a] shadow-[0_9px_0_#d5a46c]" /></div>
+              </div>
             </div>
           </div>
         </div>
@@ -413,12 +410,11 @@ export default function BirthdayPage() {
         <div className="flex flex-col items-center rounded-[2.6rem] bg-[#f6dfeb] p-7 sm:p-12">
           <div className="mb-6 text-xs font-black uppercase tracking-[.2em] text-[#bd7094]">one more surprise</div>
           <motion.button
-            whileHover={{ rotate: [-2, 2, -2], y: -5 }}
             animate={{ y: [0, -5, 0] }}
             transition={{ duration: 3, repeat: Infinity }}
             onClick={openGift}
             aria-label="เปิดกล่องของขวัญ"
-            className="group relative mt-4 h-44 w-52"
+            className="group relative mt-4 h-44 w-52 touch-manipulation"
           >
             <div className="gift-shadow absolute bottom-0 left-1/2 h-24 w-48 -translate-x-1/2 rounded-2xl bg-[#ee8eaa]" />
             <div className="absolute bottom-0 left-1/2 z-10 h-28 w-8 -translate-x-1/2 bg-[#ffd782]" />
@@ -430,7 +426,7 @@ export default function BirthdayPage() {
               <div className="h-full w-full rounded-xl bg-[#f6a4ba] shadow-[0_10px_0_#d27694]" />
               <div className="absolute bottom-full left-[calc(50%-3px)] h-10 w-12 rounded-full border-[8px] border-b-0 border-[#ffd782]" />
             </motion.div>
-            <Heart className="absolute -right-4 top-1 h-8 w-8 fill-[#ffd782] text-[#ffd782] transition group-hover:rotate-12" />
+            <Heart className="absolute -right-4 top-1 h-8 w-8 fill-[#ffd782] text-[#ffd782]" />
           </motion.button>
         </div>
       </section>
@@ -450,7 +446,7 @@ export default function BirthdayPage() {
         </div>
       </section>
 
-      <footer className="relative z-10 px-5 pb-10 pt-2 text-center text-xs font-bold text-[#a58c9f] sm:px-8">ทำให้วันนี้น่าจดจำกว่าวันธรรมดา <Heart className="mx-1 inline h-3.5 w-3.5 fill-[#ef91ae] text-[#ef91ae]" /> birthday pop</footer>
+      <footer className="relative z-10 px-5 pb-10 pt-2 text-center text-xs font-bold text-[#a58c9f] sm:px-8">มีความสุขมากๆนะคะ<Heart className="mx-1 inline h-3.5 w-3.5 fill-[#ef91ae] text-[#ef91ae]" /> birthday toyou</footer>
 
       {/* ป๊อปอัปแตะลูกโป่ง (หลังดับเทียนครบ) */}
       <AnimatePresence>
@@ -459,8 +455,7 @@ export default function BirthdayPage() {
             <motion.div initial={{ opacity: 0, y: 24, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.9 }} className="glass w-full max-w-lg rounded-[2rem] p-8 text-center shadow-2xl sm:p-10">
               <div className="text-xs font-black uppercase tracking-[.2em] text-[#d281a2]"><Sparkles className="mr-1 inline h-3.5 w-3.5" /> pop the balloons</div>
               <h3 className="mt-2 font-display text-2xl font-black text-[#573f56] sm:text-3xl">แตะลูกโป่งให้แตกทุกลูกนะ ♡</h3>
-              <p className="mt-2 text-sm font-bold text-[#967f91]">ข้างในมีการ์ดซ่อนอยู่ · แตกแล้ว {poppedCount}/{balloons.length} ลูก</p>
-              <div className="mt-4 flex min-h-48 items-end justify-center gap-3 sm:gap-6">{balloons.map((balloon, index) => balloon.popped ? <motion.div key={balloon.id} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="grid h-16 w-16 place-items-center text-3xl text-[#ef91ae]">♥</motion.div> : <motion.button key={balloon.id} initial={{ y: 20, opacity: 0 }} animate={{ y: [0, -10, 0], opacity: 1 }} transition={{ delay: index * 0.08, y: { duration: 3 + index * 0.3, repeat: Infinity } }} onClick={() => popBalloon(balloon.id)} aria-label="กดลูกโป่งให้แตก" className="relative h-24 w-16 transition hover:scale-110"><span className="absolute inset-x-0 top-0 h-20 rounded-[55%_55%_48%_48%]" style={{ backgroundColor: balloon.color, boxShadow: `inset -8px -8px 0 ${balloon.color}99` }}><Heart className="absolute left-1/2 top-6 h-7 w-7 -translate-x-1/2 fill-white/75 text-white/75" /></span><span className="absolute bottom-0 left-1/2 h-8 w-px -translate-x-1/2 bg-[#9f849c]" /><span className="absolute left-1/2 top-[67px] h-2 w-2 -translate-x-1/2 rotate-45" style={{ backgroundColor: balloon.color }} /></motion.button>)}</div>
+              <div className="mt-4 flex min-h-48 items-end justify-center gap-3 sm:gap-6">{balloons.map((balloon, index) => balloon.popped ? <motion.div key={balloon.id} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="grid h-16 w-16 place-items-center text-3xl text-[#ef91ae]">♥</motion.div> : <motion.button key={balloon.id} initial={{ y: 20, opacity: 0 }} animate={{ y: [0, -10, 0], opacity: 1 }} transition={{ delay: index * 0.08, y: { duration: 3 + index * 0.3, repeat: Infinity } }} onClick={() => popBalloon(balloon.id)} aria-label="กดลูกโป่งให้แตก" className="relative h-24 w-16 touch-manipulation"><span className="absolute inset-x-0 top-0 h-20 rounded-[55%_55%_48%_48%]" style={{ backgroundColor: balloon.color, boxShadow: `inset -8px -8px 0 ${balloon.color}99` }}><Heart className="absolute left-1/2 top-6 h-7 w-7 -translate-x-1/2 fill-white/75 text-white/75" /></span><span className="absolute bottom-0 left-1/2 h-8 w-px -translate-x-1/2 bg-[#9f849c]" /><span className="absolute left-1/2 top-[67px] h-2 w-2 -translate-x-1/2 rotate-45" style={{ backgroundColor: balloon.color }} /></motion.button>)}</div>
             </motion.div>
           </motion.div>
         )}
@@ -492,7 +487,7 @@ export default function BirthdayPage() {
                     aria-label="แตะเพื่อเปิดการ์ด"
                     animate={flapOpen ? { rotate: 0 } : { rotate: [-2, 2, -2] }}
                     transition={{ duration: 1.6, repeat: flapOpen ? 0 : Infinity }}
-                    className="relative h-48 w-72 sm:h-56 sm:w-80"
+                    className="relative h-48 w-72 touch-manipulation sm:h-56 sm:w-80"
                     style={{ perspective: 800 }}
                   >
                     <div className="absolute inset-0 z-0 rounded-2xl bg-[#e984a3] shadow-2xl" />
@@ -528,7 +523,7 @@ export default function BirthdayPage() {
                   transition={{ type: "spring", bounce: 0.4 }}
                   className="relative w-full max-w-md rounded-[2rem] bg-[#fffaf3] p-7 text-center shadow-2xl sm:p-10"
                 >
-                  <button onClick={() => setShowCard(false)} aria-label="ปิดการ์ด" className="absolute right-5 top-5 rounded-full p-2 text-[#a88ca1] transition hover:bg-[#f8e7ef]"><X className="h-5 w-5" /></button>
+                  <button onClick={() => setShowCard(false)} aria-label="ปิดการ์ด" className="absolute right-5 top-5 rounded-full p-2 text-[#a88ca1] transition active:bg-[#f8e7ef]"><X className="h-5 w-5" /></button>
                   {[{ c: "left-5 top-6", d: 0 }, { c: "right-14 bottom-8", d: 0.6 }, { c: "left-10 bottom-14", d: 1.2 }].map((spark) => (
                     <motion.span key={spark.c} className={`pointer-events-none absolute text-[#ffd280] ${spark.c}`} animate={{ scale: [0.6, 1.2, 0.6], opacity: [0.4, 1, 0.4], rotate: [0, 90, 0] }} transition={{ duration: 2, delay: spark.d, repeat: Infinity }}>✦</motion.span>
                   ))}
@@ -539,14 +534,13 @@ export default function BirthdayPage() {
                     animate={{ scale: [1, 1.12, 1, 1.08, 1] }}
                     transition={{ duration: 1.4, repeat: Infinity }}
                     aria-label="แตะหัวใจ"
-                    className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-[#ffd2df] shadow-sm"
+                    className="mx-auto grid h-16 w-16 touch-manipulation place-items-center rounded-3xl bg-[#ffd2df] shadow-sm"
                   >
                     <Heart className="h-9 w-9 fill-[#e77da0] text-[#e77da0]" />
                   </motion.button>
-                  <p className="mt-2 text-[11px] font-bold text-[#c79bb3]">แตะหัวใจได้นะ</p>
                   <motion.div initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.35, delayChildren: 0.3 } } }}>
                     <motion.div variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }} className="mt-4 text-xs font-black uppercase tracking-[.2em] text-[#d281a2]">a little note for you</motion.div>
-                    <motion.h3 variants={{ hidden: { opacity: 0, scale: 0.7 }, show: { opacity: 1, scale: 1, transition: { type: "spring", bounce: 0.5 } } }} className="mt-2 font-display text-3xl font-black text-[#573f56]">สุขสันต์วันเกิดนะ ♡</motion.h3>
+                    <motion.h3 variants={{ hidden: { opacity: 0, scale: 0.7 }, show: { opacity: 1, scale: 1, transition: { type: "spring", bounce: 0.5 } } }} className="mt-2 font-display text-3xl font-black text-[#573f56]">สุขสันต์วันเกิดนะคะ ♡</motion.h3>
                     <div className="mt-5 text-sm leading-8 text-[#816c7d]">
                       {CARD_LINES.map((line) => (
                         <motion.p key={line} variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}>{line}</motion.p>
@@ -566,10 +560,10 @@ export default function BirthdayPage() {
         {giftOpen && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 grid place-items-center bg-[#48384d]/55 p-5 backdrop-blur-sm" onClick={() => setGiftOpen(false)}>
             <motion.div initial={{ opacity: 0, y: 24, scale: 0.92 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 24, scale: 0.92 }} onClick={(event) => event.stopPropagation()} className="relative w-full max-w-3xl rounded-[2rem] bg-[#fffaf3] p-4 shadow-2xl sm:p-6">
-              <button onClick={() => setGiftOpen(false)} aria-label="ปิดของขวัญ" className="absolute right-4 top-4 z-20 rounded-full bg-white/85 p-2 text-[#a88ca1] shadow-sm transition hover:bg-white"><X className="h-5 w-5" /></button>
+              <button onClick={() => setGiftOpen(false)} aria-label="ปิดของขวัญ" className="absolute right-4 top-4 z-20 rounded-full bg-white/85 p-2 text-[#a88ca1] shadow-sm transition active:bg-white"><X className="h-5 w-5" /></button>
               <div className="mb-4 pr-10 text-left">
                 <div className="text-xs font-black uppercase tracking-[.2em] text-[#d281a2]">your gift</div>
-                <h3 className="font-display text-2xl font-black text-[#573f56]">ความทรงจำของเรา ♡</h3>
+                <h3 className="font-display text-2xl font-black text-[#573f56]">ความน่ารักของพี่ ♡ 𖾕𖾝꙼ᩚ𛲕𖾟𑄝੭</h3>
               </div>
               <div className="relative -mx-4 overflow-hidden bg-[#2f2530] py-7 sm:-mx-6">
                 {/* รูหนามเตยด้านบน/ล่างของฟิล์ม */}
@@ -582,11 +576,7 @@ export default function BirthdayPage() {
                 >
                   {[...GIFT_PHOTOS, ...GIFT_PHOTOS].map((src, i) => (
                     <div key={`${src}-${i}`} className="relative aspect-[4/3] w-48 shrink-0 overflow-hidden rounded-[4px] bg-gradient-to-br from-[#ffd8e4] via-[#eee1ff] to-[#c8efdf] sm:w-60">
-                      <div className="absolute inset-0 grid place-items-center text-center">
-                        <div><Heart className="mx-auto h-8 w-8 fill-[#ed8eaf] text-[#ed8eaf]" /><div className="mt-1 text-xs font-black text-[#9d6f8d]">รูปที่ {(i % GIFT_PHOTOS.length) + 1}</div></div>
-                      </div>
                       <img src={src} alt={`รูปความทรงจำที่ ${(i % GIFT_PHOTOS.length) + 1}`} draggable={false} className="absolute inset-0 h-full w-full select-none object-cover" onError={(event) => { event.currentTarget.style.display = "none"; }} />
-                      <span className="absolute bottom-1 right-1.5 font-mono text-[9px] font-bold text-white/70">{String((i % GIFT_PHOTOS.length) + 1).padStart(2, "0")}A</span>
                     </div>
                   ))}
                 </motion.div>
