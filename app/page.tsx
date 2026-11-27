@@ -351,7 +351,7 @@ export default function BirthdayPage() {
 
       <nav className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
         <a href="#top" className="flex items-center gap-2 text-sm font-black tracking-[.16em] text-[#6d526d]">
-          <span className="grid h-9 w-9 place-items-center rounded-2xl bg-[#ffbad0] text-lg shadow-sm">♡</span>
+          <span className="grid h-9 w-9 place-items-center rounded-2xl bg-[#ffbad0] text-lg shadow-sm">💗</span>
           HAPPY BIRTHDAY
         </a>
       </nav>
@@ -365,14 +365,10 @@ export default function BirthdayPage() {
             <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }} className="max-w-2xl font-display text-5xl font-black leading-[1.3] tracking-[-.04em] text-[#513e51] sm:text-7xl sm:leading-[1.25]">
               Happy<br /><span className="text-[#e9759e]">Birthday</span> naka
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16 }} className="mt-6 max-w-lg text-base leading-8 text-[#806d80] sm:text-lg">
-              สุขสันต์วันเกิดคนพิเศษ ขอให้ปีนี้เต็มไปด้วยเรื่องน่ารัก ความสบายใจ และความฝันที่ค่อย ๆ กลายเป็นจริง ♡
-            </motion.p>
             <div className="mt-9 flex items-center gap-3 text-xs font-bold text-[#a78ca3]">
-              <div className="flex -space-x-2"><span className="grid h-8 w-8 place-items-center rounded-full border-2 border-[#fffaf3] bg-[#ffd0df] text-[#e77da0]">♥</span><span className="grid h-8 w-8 place-items-center rounded-full border-2 border-[#fffaf3] bg-[#d9d1ff] text-[#8876d9]">♥</span><span className="grid h-8 w-8 place-items-center rounded-full border-2 border-[#fffaf3] bg-[#c9efe1] text-[#5bb899]">♥</span></div>
-              made with love & a little bit of magic
-            </div>
+
           </div>
+        </div>
 
           <motion.div initial={{ opacity: 0, scale: 0.9, rotate: 2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ type: "spring", bounce: 0.25 }} className="relative mx-auto w-full max-w-md">
             <div className="glass rounded-[2.4rem] p-3">
@@ -395,10 +391,10 @@ export default function BirthdayPage() {
         <div className="mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-[#63516d] px-6 py-10 text-white shadow-dreamy sm:px-12 sm:py-14">
           <div className="grid items-center gap-10 lg:grid-cols-[.9fr_1.1fr]">
             <div><div className="mb-3 text-xs font-black uppercase tracking-[.2em] text-[#f8b5cb]">make a wish</div><h2 className="font-display text-4xl font-black leading-[1.3] tracking-[-.03em] sm:text-5xl">พี่ลอง<br /><span className="text-[#ffd68b]">ดับเทียน</span> ดูค่า</h2><p className="mt-5 max-w-md text-sm leading-7 text-[#e5dce8]">แตะเทียนให้ดับครบทั้ง 5 เล่มน๊าาา 𐔌՞ ܸ.ˬ.ܸ՞𐦯</p><div className="mt-7 flex flex-wrap gap-3"><button onClick={resetCelebration} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-3 text-sm font-black text-[#eee5ef] transition active:bg-white/10"><RotateCcw className="h-4 w-4" /> เล่นอีกครั้ง</button></div><p className="mt-3 text-xs font-bold text-[#d8cada]">(づ˶•༝•˶)づ♡</p></div>
-            <div className="relative flex min-h-[300px] items-end justify-center rounded-[2rem] bg-white/[.08] p-8">
-              <div className="relative mx-auto w-64">
-                <div className="mb-[-1px] flex w-full items-end justify-center gap-5">{candles.map((lit, index) => <button key={index} aria-label={`แตะเทียนเล่มที่ ${index + 1}`} onClick={() => clickCandle(index)} className="relative h-24 w-8 shrink-0 cursor-pointer touch-manipulation transition active:scale-95">{lit && <span className="flicker candle-glow absolute -top-5 left-1/2 h-7 w-4 -translate-x-1/2 rounded-full bg-gradient-to-t from-[#ff8b35] via-[#ffd77d] to-white" />}<span className={`absolute bottom-0 left-1/2 h-20 w-6 -translate-x-1/2 rounded-t-lg ${lit ? "bg-[#b9e8c9]" : "bg-[#8fb5a0]/60"}`} /></button>)}</div>
-                <div aria-label="เค้กวันเกิด" className="relative h-24 w-full rounded-[1.2rem] bg-gradient-to-b from-[#ffb8d0] to-[#e57da5] shadow-[0_14px_0_#b45b82]"><div className="absolute inset-x-5 top-6 h-3 rounded-full bg-[#fff4ee]/70" /><div className="absolute inset-x-8 top-12 h-2 rounded-full bg-[#c9678c]/45" /><div className="absolute -bottom-3 left-1/2 h-7 w-72 -translate-x-1/2 rounded-full bg-[#ffdc9a] shadow-[0_9px_0_#d5a46c]" /></div>
+            <div className="relative flex min-h-[300px] items-end justify-center overflow-hidden rounded-[2rem] bg-white/[.08] p-5 pb-10 sm:p-8 sm:pb-12">
+              <div className="relative w-full max-w-64">
+                <div className="mb-[-1px] flex w-full items-end justify-center gap-3 sm:gap-5">{candles.map((lit, index) => <button key={index} aria-label={`แตะเทียนเล่มที่ ${index + 1}`} onClick={() => clickCandle(index)} className="relative h-24 w-8 shrink-0 cursor-pointer touch-manipulation transition active:scale-95">{lit && <span className="flicker candle-glow absolute -top-5 left-1/2 h-7 w-4 -translate-x-1/2 rounded-full bg-gradient-to-t from-[#ff8b35] via-[#ffd77d] to-white" />}<span className={`absolute bottom-0 left-1/2 h-20 w-6 -translate-x-1/2 rounded-t-lg ${lit ? "bg-[#b9e8c9]" : "bg-[#8fb5a0]/60"}`} /></button>)}</div>
+                <div aria-label="เค้กวันเกิด" className="relative h-24 w-full rounded-[1.2rem] bg-gradient-to-b from-[#ffb8d0] to-[#e57da5] shadow-[0_14px_0_#b45b82]"><div className="absolute inset-x-5 top-6 h-3 rounded-full bg-[#fff4ee]/70" /><div className="absolute inset-x-8 top-12 h-2 rounded-full bg-[#c9678c]/45" /><div className="absolute -bottom-3 left-1/2 h-7 w-[112%] -translate-x-1/2 rounded-full bg-[#ffdc9a] shadow-[0_9px_0_#d5a46c]" /></div>
               </div>
             </div>
           </div>
@@ -563,7 +559,7 @@ export default function BirthdayPage() {
               <button onClick={() => setGiftOpen(false)} aria-label="ปิดของขวัญ" className="absolute right-4 top-4 z-20 rounded-full bg-white/85 p-2 text-[#a88ca1] shadow-sm transition active:bg-white"><X className="h-5 w-5" /></button>
               <div className="mb-4 pr-10 text-left">
                 <div className="text-xs font-black uppercase tracking-[.2em] text-[#d281a2]">your gift</div>
-                <h3 className="font-display text-2xl font-black text-[#573f56]">ความน่ารักของพี่ ♡ 𖾕𖾝꙼ᩚ𛲕𖾟𑄝੭</h3>
+                <h3 className="font-display text-2xl font-black text-[#573f56]">ความน่ารักของพี่ 𑄝𖾕𖾝꙼ᩚ𛲕𖾟𑄝੭</h3>
               </div>
               <div className="relative -mx-4 w-[calc(100%+2rem)] max-w-none overflow-hidden bg-[#2f2530] py-7 sm:-mx-6 sm:w-[calc(100%+3rem)]">
                 {/* รูหนามเตยด้านบน/ล่างของฟิล์ม */}
