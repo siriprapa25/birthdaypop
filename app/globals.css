@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Trebuchet MS";
+  --font-body: "Arial Rounded MT Bold", "Trebuchet MS";
+  --ink: #4e3b50;
+  --cream: #fffaf3;
+  --pink: #ffc9d9;
+  --lavender: #dfd3ff;
+  --mint: #ccefe1;
+  --peach: #ffdcb8;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--cream);
+  font-family: var(--font-body), sans-serif;
+}
+button, input { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+::selection { background: #f7b7cf; color: #4e3b50; }
+
+.noise::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .08;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+  z-index: 50;
+}
+
+.glass {
+  background: rgba(255,255,255,.58);
+  border: 1px solid rgba(255,255,255,.82);
+  box-shadow: 0 22px 70px rgba(125,88,128,.14), inset 0 1px 0 rgba(255,255,255,.76);
+  backdrop-filter: blur(18px);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(126, 93, 132, .12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-16px) rotate(2deg); } }
+@keyframes flicker { 0%,100% { transform: scale(1) rotate(-2deg); opacity: 1; } 50% { transform: scale(.8, 1.1) rotate(3deg); opacity: .72; } }
+@keyframes drift { 0% { transform: translate(0, 0); } 50% { transform: translate(12px, -18px); } 100% { transform: translate(0, 0); } }
+.floaty { animation: floaty 5s ease-in-out infinite; }
+.flicker { animation: flicker .6s ease-in-out infinite; }
+.drift { animation: drift 7s ease-in-out infinite; }
+
+.handwritten { font-family: "Comic Sans MS", "Bradley Hand", cursive; }
+.candle-glow { box-shadow: 0 0 24px rgba(255, 185, 99, .95), 0 0 54px rgba(255, 190, 122, .45); }
+.gift-shadow { box-shadow: 0 24px 0 #d3849a, 0 36px 50px rgba(117,61,93,.22); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
