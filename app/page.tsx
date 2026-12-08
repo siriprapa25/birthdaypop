@@ -16,9 +16,9 @@ const GIFT_PHOTOS = Array.from({ length: 10 }, (_, i) => `/gift-${i + 1}.png`);
 
 const CARD_LINES = [
   "ขอให้พี่มีความสุขมาก ๆ ในทุกวัน",
-  "ได้พบเจอผู้คนและเรื่องราวที่อ่อนโยน",
-  "ขอให้ความฝันทุกอย่างค่อย ๆ ผลิบาน",
-  "และอย่าลืมว่าเธอเก่งมากแล้วจริง ๆ",
+  "โตขึ้นอีกปีแล้ว ยิ้มเยอะๆน้าา ",
+  "ขอให้เป็นวันที่ดีสำหรับพี่นะ",
+  ". ⊹ ₊ ݁.happie happie birthday-2u. ݁₊ ⊹ . ݁",
 ];
 
 const HEART_TEXT = "Happy Birthday P'mon ♥ ";
@@ -391,7 +391,7 @@ export default function BirthdayPage() {
       <section id="cake" className="relative z-10 scroll-mt-8 px-5 py-16 sm:px-8">
         <div className="mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-[#63516d] px-6 py-10 text-white shadow-dreamy sm:px-12 sm:py-14">
           <div className="grid items-center gap-10 lg:grid-cols-[.9fr_1.1fr]">
-            <div><div className="mb-3 text-xs font-black uppercase tracking-[.2em] text-[#f8b5cb]">make a wish</div><h2 className="font-display text-4xl font-black leading-[1.3] tracking-[-.03em] sm:text-5xl">ลอง<br /><span className="text-[#ffd68b]">ดับเทียน</span> ดูค่า</h2><p className="mt-5 max-w-md text-sm leading-7 text-[#e5dce8]">แตะเทียนให้ดับครบทั้ง 5 เล่มน๊าาา 𐔌՞ ܸ.ˬ.ܸ՞𐦯</p><div className="mt-7 flex flex-wrap gap-3"><button onClick={resetCelebration} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-3 text-sm font-black text-[#eee5ef] transition active:bg-white/10"><RotateCcw className="h-4 w-4" /> เล่นอีกครั้ง</button></div><p className="mt-3 text-xs font-bold text-[#d8cada]">(づ˶•༝•˶)づ♡</p></div>
+            <div><div className="mb-3 text-xs font-black uppercase tracking-[.2em] text-[#f8b5cb]">make a wish</div><h2 className="font-display text-4xl font-black leading-[1.3] tracking-[-.03em] sm:text-5xl">ลอง<br /><span className="text-[#ffd68b]">ดับเทียน</span> ดูจิ</h2><p className="mt-5 max-w-md text-sm leading-7 text-[#e5dce8]">แตะเทียนให้ดับครบทั้ง 5 เล่มน๊าาา 𐔌՞ ܸ.ˬ.ܸ՞𐦯</p><div className="mt-7 flex flex-wrap gap-3"><button onClick={resetCelebration} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-3 text-sm font-black text-[#eee5ef] transition active:bg-white/10"><RotateCcw className="h-4 w-4" /> เล่นอีกครั้ง</button></div><p className="mt-3 text-xs font-bold text-[#d8cada]">(づ˶•༝•˶)づ♡</p></div>
             <div className="relative flex min-h-[300px] items-end justify-center rounded-[2rem] bg-white/[.08] p-8">
               <div className="relative mx-auto w-64">
                 <div className="mb-[-1px] flex w-full items-end justify-center gap-5">{candles.map((lit, index) => <button key={index} aria-label={`แตะเทียนเล่มที่ ${index + 1}`} onClick={() => clickCandle(index)} className="relative h-24 w-8 shrink-0 cursor-pointer touch-manipulation transition active:scale-95">{lit && <span className="flicker candle-glow absolute -top-5 left-1/2 h-7 w-4 -translate-x-1/2 rounded-full bg-gradient-to-t from-[#ff8b35] via-[#ffd77d] to-white" />}<span className={`absolute bottom-0 left-1/2 h-20 w-6 -translate-x-1/2 rounded-t-lg ${lit ? "bg-[#b9e8c9]" : "bg-[#8fb5a0]/60"}`} /></button>)}</div>
